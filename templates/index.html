@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>YOLOv8 Object Detection</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+<header>
+  <h1>🎯 Real-Time Object Detection <span>YOLOv8</span></h1>
+  <p class="subtitle">Detect objects in images, videos, or live webcam feed — with bounding boxes, confidence scores, and object counts.</p>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="image-tab">🖼️ Image</button>
+  <button class="tab-btn" data-tab="video-tab">🎬 Video</button>
+  <button class="tab-btn" data-tab="webcam-tab">📷 Live Webcam</button>
+</nav>
+
+<main>
+
+  <!-- IMAGE TAB -->
+  <section id="image-tab" class="tab-content active">
+    <div class="panel">
+      <div class="upload-box" id="imageDropZone">
+        <input type="file" id="imageInput" accept="image/*" hidden />
+        <p>Drag & drop an image here, or <label for="imageInput" class="link">browse</label></p>
+      </div>
+      <button id="runImageDetection" class="primary-btn" disabled>Run Detection</button>
+    </div>
+
+    <div class="results" id="imageResults" style="display:none;">
+      <div class="result-image-wrap">
+        <img id="imageOutput" alt="Detection result" />
+        <a id="imageDownload" class="download-link" href="#" download>⬇ Download annotated image</a>
+      </div>
+      <div class="stats">
+        <h3>Detections</h3>
+        <p><strong>Total objects:</strong> <span id="imageTotalObjects">0</span></p>
+        <p><strong>Inference time:</strong> <span id="imageInferenceTime">-</span> ms</p>
+        <div id="imageCounts" class="count-badges"></div>
+        <div id="imageDetectionList" class="detection-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO TAB -->
+  <section id="video-tab" class="tab-content">
+    <div class="panel">
+      <div class="upload-box" id="videoDropZone">
+        <input type="file" id="videoInput" accept="video/*" hidden />
+        <p>Drag & drop a video here, or <label for="videoInput" class="link">browse</label></p>
+        <p class="hint">Demo processes up to 600 frames (~20-25s of footage).</p>
+      </div>
+      <button id="runVideoDetection" class="primary-btn" disabled>Run Detection</button>
+      <div id="videoProgress" class="progress-msg" style="display:none;">Processing video, please wait... this may take a minute.</div>
+    </div>
+
+    <div class="results" id="videoResults" style="display:none;">
+      <video id="videoOutput" controls></video>
+      <a id="videoDownload" class="download-link" href="#" download>⬇ Download annotated video</a>
+      <div class="stats">
+        <h3>Summary</h3>
+        <p><strong>Frames processed:</strong> <span id="videoFramesProcessed">0</span> / <span id="videoTotalFrames">0</span></p>
+        <p><strong>Processing time:</strong> <span id="videoProcessingTime">-</span> s</p>
+        <div id="videoCounts" class="count-badges"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEBCAM TAB -->
+  <section id="webcam-tab" class="tab-content">
+    <div class="panel">
+      <button id="startWebcam" class="primary-btn">Start Webcam</button>
+      <button id="stopWebcam" class="secondary-btn" disabled>Stop</button>
+    </div>
+    <div class="webcam-wrap">
+      <video id="webcamVideo" autoplay muted playsinline style="display:none;"></video>
+      <canvas id="webcamCanvasHidden" style="display:none;"></canvas>
+      <img id="webcamOutput" alt="Live detection" />
+    </div>
+    <div class="stats">
+      <h3>Live Detections</h3>
+      <p><strong>Total objects:</strong> <span id="webcamTotalObjects">0</span></p>
+      <p><strong>Inference time:</strong> <span id="webcamInferenceTime">-</span> ms</p>
+      <div id="webcamCounts" class="count-badges"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Built with YOLOv8 (Ultralytics) · OpenCV · Flask — no auth, no Docker, just Python 🐍</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
